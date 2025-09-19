@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-6xl mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center gap-3">
+            <a
+              href="/profile"
+              class="text-slate-500 hover:text-slate-700 transition-colors"
+            >
+              <i class="ri-arrow-left-line text-xl"></i>
+            </a>
+            <h2
+              class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
+            >
+              Facebook
+            </h2>
+          </div>
+          <a
+            class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 px-4 py-2 text-white text-sm font-medium rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
+            href="/logout"
+            >Sign Out</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-8">
+      <!-- Page Title -->
+      <div class="mb-8">
+        <h1
+          class="text-3xl font-bold text-slate-800 mb-2 flex items-center gap-3"
+        >
+          <div
+            class="w-10 h-10 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full flex items-center justify-center"
+          >
+            <i class="ri-edit-box-line text-white text-lg"></i>
+          </div>
+          Edit Your Post
+        </h1>
+        <p class="text-slate-600">Make changes to your post content below.</p>
+      </div>
+
+      <!-- Edit Form -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
+        <form action="/update/<%= post._id %>" method="post" class="space-y-6">
+          <!-- Content Field -->
+          <div class="space-y-3">
+            <label
+              for="content"
+              class="block text-sm font-semibold text-slate-700 flex items-center gap-2"
+            >
+              <i class="ri-file-text-line text-slate-500"></i>
+              Post Content
+            </label>
+            <div class="relative">
+              <textarea
+                id="content"
+                name="content"
+                rows="8"
+                placeholder="What's on your mind?"
+                class="w-full p-4 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-slate-700 bg-slate-50 resize-none transition-all duration-200"
+                required
+              >
+<%= post.content %></textarea
+              >
+              <div class="absolute bottom-3 right-3 text-xs text-slate-400">
+                <i class="ri-character-recognition-line mr-1"></i>
+                <span id="charCount">0</span> characters
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div
+            class="flex flex-col sm:flex-row gap-4 pt-4 border-t border-slate-200"
+          >
+            <button
+              type="submit"
+              class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-amber-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+            >
+              <i class="ri-save-line text-lg"></i>
+              Update Post
+            </button>
+
+            <a
+              href="/profile"
+              class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-6 rounded-lg transition-all duration-200 border border-slate-300 flex items-center justify-center gap-2"
+            >
+              <i class="ri-close-line text-lg"></i>
+              Cancel
+            </a>
+          </div>
+        </form>
+
+        <!-- Post Preview -->
+        <div class="mt-8 pt-8 border-t border-slate-200">
+          <h3
+            class="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2"
+          >
+            <i class="ri-eye-line text-slate-500"></i>
+            Preview
+          </h3>
+          <div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center"
+              >
+                <i class="ri-user-line text-white"></i>
+              </div>
+              <div>
+                <p class="font-medium text-slate-800">Your Name</p>
+                <p class="text-xs text-slate-500">Just now</p>
+              </div>
+            </div>
+            <div class="text-slate-700 leading-relaxed" id="previewContent">
+              <%= post.content %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Help Section -->
+      <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-6">
+        <div class="flex items-start gap-3">
+          <div
+            class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"
+          >
+            <i class="ri-information-line text-blue-600"></i>
+          </div>
+          <div>
+            <h4 class="font-medium text-blue-900 mb-2">Editing Tips</h4>
+            <ul class="text-sm text-blue-700 space-y-1">
+              <li>• Keep your content engaging and authentic</li>
+              <li>• Use the preview section to see how your post will look</li>
+              <li>• Make sure your content follows community guidelines</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Character Counter Script -->
+    <script>
+      const textarea = document.getElementById("content");
+      const charCount = document.getElementById("charCount");
+      const previewContent = document.getElementById("previewContent");
+
+      function updateCounts() {
+        const count = textarea.value.length;
+        charCount.textContent = count;
+        previewContent.textContent =
+          textarea.value || "Your post content will appear here...";
+      }
+
+      textarea.addEventListener("input", updateCounts);
+      updateCounts(); // Initialize on page load
+    </script>
+  </body>
+</html>
